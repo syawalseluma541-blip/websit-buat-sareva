@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tombol Gombal Lucu</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ff477e;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .btn-gombal {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background-color: #ff477e;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+            transition: all 0.2s ease;
+            outline: none;
+            z-index: 10;
+        }
+
+        .btn-gombal:hover {
+            background-color: #ff0a54;
+            transform: scale(1.05);
+        }
+
+        .btn-gombal:active {
+            transform: scale(0.95);
+        }
+
+        .pesan-box {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            color: #4a4a4a;
+            font-weight: bold;
+            min-height: 80px;
+            max-width: 400px;
+            line-height: 1.4;
+            z-index: 10;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Animasi teks muncul */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Gaya untuk partikel hati animasi */
+        .heart {
+            position: absolute;
+            color: #ff477e;
+            font-size: 20px;
+            pointer-events: none;
+            animation: flyUp 2s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes flyUp {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(var(--x-move)) scale(var(--scale));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ada Pesan Penting Buat Kamu! ✨</h1>
+    
+    <button class="btn-gombal" onclick="tampilkanGombalan()">Klik di Sini Dong</button>
+    
+    <div class="pesan-box" id="output-gombal"></div>
+
+    <script>
+        // Daftar gombalan lucu
+        const daftarGombalan = [
+            "Kamu itu kayak Wi-Fi sekolah, susah dilupain tapi kadang bikin lemes. 😂",
+            "Cita-cita aku tuh sederhana: pengen jadi nomor satu di hati kamu, bukan nomor antrean. 🏃‍♂️💨",
+            "Kamu tahu gak bedanya kamu sama rumus fisika? Rumus fisika susah dihafal, kalau kamu susah dilupain! 🧠❤️",
+            "Kalo kamu jadi garam, aku jadi sayurnya. Soalnya tanpamu, hidupku hambar banget! 🍲",
+            "Kamu punya obeng gak? Buat ngencengin baut hati aku yang longgar pas lihat senyummu. 🛠️",
+            "Kamu itu kayak kopi. Pahit sih enggak, tapi bikin aku deg-degan tiap hari!.ini buat sereva lain kali jangan semau nya aja yaa  ☕"
+        ];
+
+        let indexTerakhir = -1;
+
+        function tampilkanGombalan() {
+            const outputDiv = document.getElementById("output-gombal");
+            
+            // Mengacak gombalan agar tidak sama berturut-turut
+            let indexBaru;
+            do {
+                indexBaru = Math.floor(Math.random() * daftarGombalan.length);
+            } while (indexBaru === indexTerakhir);
+            
+            indexTerakhir = indexBaru;
+            
+            // Memasukkan teks gombalan dan reset animasi teks
+            outputDiv.style.animation = 'none';
+            outputDiv.offsetHeight; /* pemicu reflow browser */
+            outputDiv.style.animation = 'popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+            outputDiv.innerText = daftarGombalan[indexBaru];
+
+            // Membuat efek animasi hati bertebaran
+            buatHatiBanyak();
+        }
+
+        function buatHatiBanyak() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement("div");
+                    heart.classList.add("heart");
+                    heart.innerHTML = "❤️";
+                    
+                    // Mengatur posisi acak horizontal dari kiri ke kanan
+                    heart.style.left = Math.random() * 100 + "vw";
+                    
+                    // Mengatur variasi jarak gerak menyamping dan ukuran hati
+                    heart.style.setProperty('--x-move', (Math.random() * 200 - 100) + 'px');
+                    heart.style.setProperty('--scale', Math.random() * 1.5 + 0.5);
+                    
+                    // Mengatur kecepatan terbang acak
+                    heart.style.animationDuration = (Math.random() * 1 + 1.5) + "s";
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Hapus elemen hati setelah animasi selesai agar tidak memberatkan browser
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 2500);
+                }, i * 50); // Jeda sedikit antar hati agar natural
+            }
+        }
+    </script>
+</body>
+</html>
